@@ -85,3 +85,26 @@ body {
   -webkit-text-fill-color: transparent;
   color: transparent;
 }
+
+/* Career timeline subtle milestone glow & reveal */
+@keyframes milestone-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+.timeline-pulse-ring {
+  animation: milestone-pulse 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline-pulse-ring {
+    animation: none;
+    opacity: 0.25;
+  }
+}

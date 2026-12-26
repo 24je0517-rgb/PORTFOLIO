@@ -36,14 +36,32 @@ export interface ProjectItem {
   };
 }
 
+export interface ExperienceMilestone {
+  date: string;
+  title: string;
+  description: string;
+  phase: "start" | "strategy" | "implementation" | "complete";
+}
+
 export interface ExperienceItem {
   id: string;
   company: string;
   position: string;
   duration: string;
+  durationLabel?: string;
+  startDate?: string;
+  endDate?: string;
+  workMode?: string;
+  status?: "Completed" | "Ongoing";
   location?: string;
+  project?: {
+    summary: string;
+    highlightTitle: string;
+    platform?: string;
+  };
   description?: string;
   responsibilities?: string[];
+  milestones?: ExperienceMilestone[];
   achievements?: string[];
   skills?: string[];
 }
@@ -204,7 +222,56 @@ export const portfolioData: PortfolioData = {
   },
 
   // EXPERIENCE SECTION
-  experience: [],
+  experience: [
+    {
+      id: "exp-enrichmentors",
+      company: "Enrichmentors",
+      position: "Product Management Intern",
+      duration: "24 October 2026 – 24 December 2026",
+      durationLabel: "02 MONTHS",
+      startDate: "24 October 2026",
+      endDate: "24 December 2026",
+      workMode: "Remote Work",
+      status: "Completed",
+      location: "Remote",
+      project: {
+        summary: "Formulate and implement strategies to build the brand image of the Udemy course:",
+        highlightTitle: "Master AI for Risk Management, Compliance & Fraud Detection",
+        platform: "Udemy Course"
+      },
+      responsibilities: [
+        "Formulating brand-building strategies for the Udemy course.",
+        "Implementing strategies to strengthen course visibility and brand image.",
+        "Reviewing project progress through weekly video calls."
+      ],
+      milestones: [
+        {
+          date: "24 October 2026",
+          title: "Internship Begins",
+          description: "Started the Product Management internship at Enrichmentors.",
+          phase: "start"
+        },
+        {
+          date: "October–November 2026",
+          title: "Strategy Development",
+          description: "Worked on strategies for course positioning and brand building.",
+          phase: "strategy"
+        },
+        {
+          date: "November–December 2026",
+          title: "Strategy Implementation",
+          description: "Focused on implementing the proposed brand-building strategies and reviewing progress.",
+          phase: "implementation"
+        },
+        {
+          date: "24 December 2026",
+          title: "Internship Completed",
+          description: "Successfully reached the end of the two-month internship period.",
+          phase: "complete"
+        }
+      ]
+    }
+  ],
 
   // WORK / PROJECTS SECTION
   projects: [
