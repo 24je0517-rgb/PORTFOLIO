@@ -14,7 +14,7 @@ export const App: React.FC = () => {
   const [activeSection, setActiveSection] = useState<string>("about");
 
   useEffect(() => {
-    const sections = ["about", "work", "achievements", "contact"];
+    const sections = ["about", "experience", "work", "achievements", "contact"];
     const handleScroll = () => {
       const scrollPosition = window.scrollY + 200;
 
