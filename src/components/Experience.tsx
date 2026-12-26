@@ -1,4 +1,5 @@
 import React from "react";
+import { SectionHeader } from "./SectionHeader";
 import { Divider } from "./Divider";
 import { portfolioData } from "../data/portfolioData";
 import { FileText, ExternalLink } from "lucide-react";
@@ -13,19 +14,15 @@ export const Experience: React.FC = () => {
     >
       <Divider className="mb-12 sm:mb-16" />
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Clean Minimal Section Header */}
-        <div className="mb-10 sm:mb-12 space-y-2">
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#2B2118]">
-            Experience
-          </h2>
-          <p className="text-sm sm:text-base text-[#6B5B4B] leading-relaxed">
-            Where I&apos;ve applied my skills and turned ideas into action.
-          </p>
-        </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Heading aligned & styled identically to other sections */}
+        <SectionHeader label="EXPERIENCE" title="EXPERIENCE" className="!mb-3" />
+        <p className="text-sm sm:text-base text-[#6B5B4B] leading-relaxed mb-10 sm:mb-12">
+          Where I&apos;ve applied my skills and turned ideas into action.
+        </p>
 
         {/* Single-Column Minimal Experience Entries */}
-        <div className="space-y-6">
+        <div className="max-w-4xl space-y-6">
           {experience.map((item) => (
             <article
               key={item.id}
